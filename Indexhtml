@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VR Ad Agency - Grow Your Brand</title>
+
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Swiper for sliders -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <style>
+    /* Basic mobile-focused layout (kept same structure as before) */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121217;
+      color: #e0e0e0;
+      max-width: 500px; /* Mobile format only */
+      margin: auto;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { margin: 0 0 0.5em; color: #f0f0f0; }
+    p { margin: 0 0 1em; color: #cfcfcf; }
+
+    :root {
+      --accent: #3a86ff;
+      --card-bg: #1e1e28;
+      --btn-radius: 10px;
+    }
+
+    /* Header: kept structure same, logo white + bold per request */
+    header { background: #181824; padding: 1rem; text-align: center; }
+    .logo { font-size: 1.6rem; font-weight: 900; color: #ffffff; }
+
+    nav { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
+    nav a {
+      background: var(--card-bg); padding: 0.4rem 0.8rem;
+      border-radius: var(--btn-radius); font-size: 0.85rem;
+    }
+
+    /* Hero (unchanged structure) */
+    .hero {
+      background: linear-gradient(135deg, #3a86ffcc 0%, #1e1e28cc 100%),
+      url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80') center/cover;
+      padding: 3rem 1rem; text-align: center; color: #fff;
+    }
+    .hero h1 { font-size: 1.8rem; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: 0.6rem 1.5rem;
+      border-radius: var(--btn-radius); display: inline-block; margin-top: 1rem;
+    }
+
+    section { padding: 2rem 1rem; }
+    h2 { text-align: center; font-size: 1.4rem; margin-bottom: 1rem; }
+
+    /* Services: same boxes but titles made normal readable color (no heavy shine) */
+    .service-card {
+      background: var(--card-bg); padding: 1rem; margin-bottom: 1rem;
+      border-radius: var(--btn-radius); text-align: center; cursor: pointer;
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+    .service-card:hover { transform: translateY(-6px); }
+    .service-card h3 {
+      color: #9fcfff; /* nice readable accent, not too shiny */
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      text-shadow: none;
+    }
+    .service-description {
+      display: none;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #cfcfcf;
+      line-height: 1.4;
+    }
+
+    /* Image Slider above Plans */
+    .swiper { width: 100%; height: 200px; border-radius: var(--btn-radius); overflow: hidden; }
+    .swiper-slide img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--btn-radius); display:block; }
+
+    /* Plans */
+    .plan {
+      background: var(--card-bg); padding: 1.5rem; margin-bottom: 1rem;
+      border-radius: var(--btn-radius); text-align: center; cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .plan:hover { transform: translateY(-6px); }
+    .plan-name { font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+    .plan-price { font-weight: 900; margin: 0.5rem 0; }
+    .plan-duration { font-weight: 600; font-size: 1rem; color: #a0a0a0; margin-bottom: 1rem; }
+    .plan-description { display: none; margin-top: 0.75rem; font-size: 0.95rem; color: #cfcfcf; line-height:1.4; }
+    .whatsapp-btn {
+      display: none;
+      background: #25d366; color: #fff; padding: 0.55rem 1rem;
+      border-radius: var(--btn-radius); margin-top: 0.75rem; display: inline-block;
+      font-weight:700;
+    }
+
+    /* Stats */
+    .stats-grid { display: grid; gap: 1rem; }
+    .stat { background: var(--card-bg); padding: 1rem; border-radius: var(--btn-radius); text-align: center; }
+    .stat h3 { font-size: 1.4rem; color: var(--accent); margin:0; }
+
+    /* Testimonials */
+    .testimonial { background: var(--card-bg); padding: 1rem; border-radius: var(--btn-radius); }
+    .stars { color: gold; margin-bottom: 0.5rem; }
+    .testimonial h4 { margin-top: 0.5rem; color: var(--accent); }
+    .testimonial .whatsapp-btn { margin-top: 1rem; }
+
+    /* Popup Notification: placed more centrally, bolder and trust-color */
+    .popup {
+      position: fixed;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(30,30,40,0.98);
+      color: #00e676;
+      padding: 0.9rem 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      font-size: 1rem;
+      font-weight: 800;
+      display: none;
+      z-index: 9999;
+      pointer-events: none; /* non-interactive, just notice */
+    }
+
+    /* Footer & small policy sections */
+    footer { padding: 1.25rem; text-align: center; color: #a8a8a8; font-size: 13px; }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 6px; }
+
+    /* Terms & Privacy sections (kept minimal but present) */
+    .policy-section {
+      background: #111218;
+      color: #cfcfcf;
+      padding: 1rem;
+      border-radius: 10px;
+      margin: 1rem;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* small responsiveness safety (kept mobile-first) */
+    @media (min-width:520px) {
+      body { max-width: 520px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">VR AD AGENCY</div>
+    <nav aria-label="Primary navigation">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Testimonials</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" data-aos="fade-up">
+    <h1>We Grow Your Brand with Powerful Ads</h1>
+    <p>Unlock growth with our expertise in META Ads.</p>
+    <a href="#pricing" class="btn-primary">Work With Us</a>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="service-card" data-aos="zoom-in" onclick="toggleDescription(this)">
+      <h3>Facebook & Instagram Ads</h3>
+      <div class="service-description">Precise targeting, creative ad design, A/B testing and clear reporting to increase conversions and lower CPA.</div>
+    </div>
+    <div class="service-card" data-aos="zoom-in" onclick="toggleDescription(this)">
+      <h3>Google Ads</h3>
+      <div class="service-description">Search & display ads, keyword optimization and remarketing to capture high intent customers.</div>
+    </div>
+    <div class="service-card" data-aos="zoom-in" onclick="toggleDescription(this)">
+      <h3>Web Designing</h3>
+      <div class="service-description">Responsive landing pages, conversion-focused layouts and fast performance optimized for ads traffic.</div>
+    </div>
+    <div class="service-card" data-aos="zoom-in" onclick="toggleDescription(this)">
+      <h3>Social Media Promotion</h3>
+      <div class="service-description">Organic growth strategies, reels and influencer collaborations to increase brand presence and engagement.</div>
+    </div>
+  </section>
+
+  <!-- Slider before Plans -->
+  <section>
+    <div class="swiper mySwiper" aria-hidden="false">
+      <div class="swiper-wrapper">
+        <!-- 5 stable Unsplash images (explicit ids) -->
+        <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="ad creative"></div>
+        <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80" alt="marketing strategy"></div>
+        <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="social media"></div>
+        <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1600880292089-90e24be90b48?auto=format&fit=crop&w=1200&q=80" alt="creative team"></div>
+        <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="business growth"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <h2>Our Plans</h2>
+    <div class="plan" onclick="togglePlan(this)">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">₹799</div>
+      <p class="plan-duration">1 Week META Ads Setup</p>
+      <div class="plan-description">Includes 1 ad set, basic targeting, weekly report. Good for initial testing and small budgets.</div>
+      <a href="https://wa.me/918882073076" target="_blank" class="whatsapp-btn">Contact on WhatsApp</a>
+    </div>
+    <div class="plan" onclick="togglePlan(this)">
+      <div class="plan-name">Growth</div>
+      <div class="plan-price">₹1499</div>
+      <p class="plan-duration">15 Days META Ads Setup</p>
+      <div class="plan-description">Includes 3 ad sets, A/B testing, improved targeting and optimization for better ROI.</div>
+      <a href="https://wa.me/918882073076" target="_blank" class="whatsapp-btn">Contact on WhatsApp</a>
+    </div>
+    <div class="plan" onclick="togglePlan(this)">
+      <div class="plan-name">Premium</div>
+      <div class="plan-price">₹2499</div>
+      <p class="plan-duration">30 Days META Ads Setup</p>
+      <div class="plan-description">Full strategy, premium creatives, retargeting funnels, conversion optimization and 24/7 support.</div>
+      <a href="https://wa.me/918882073076" target="_blank" class="whatsapp-btn">Contact on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="stats">
+    <h2>Our Achievements</h2>
+    <div class="stats-grid">
+      <div class="stat"><h3 id="clients">1</h3><p>Total Happy Clients</p></div>
+      <div class="stat"><h3 id="campaigns">1</h3><p>Successful Campaigns</p></div>
+      <div class="stat"><h3 id="servicesCount">1</h3><p>Total Services</p></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <h2>What Our Clients Say</h2>
+    <div class="swiper mySwiper2" aria-hidden="false">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"VR Ad Agency boosted our sales in just 3 months!"</p>
+            <h4>- Rahul Sharma</h4>
+            <a href="https://wa.me/918882073076" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Amazing ROI on our campaigns. Highly recommend!"</p>
+            <h4>- Priya Verma</h4>
+            <a href="https://wa.me/918882073076" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐</div>
+            <p>"Professional team, great results, and transparent reporting."</p>
+            <h4>- Aman Gupta</h4>
+            <a href="https://wa.me/918882073076" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup -->
+  <div class="popup" id="popup" role="status" aria-live="polite"></div>
+
+  <!-- Terms & Privacy sections placed at bottom (simple pages inline as requested) -->
+  <section id="terms" class="policy-section" aria-labelledby="terms-heading">
+    <h3 id="terms-heading">Terms & Conditions</h3>
+    <p><strong>Effective Date:</strong> January 1, 2025</p>
+    <p>Welcome to VR AD Agency. By using our services you agree to these terms. We provide advertising and digital marketing services; scope and deliverables for each plan are specified in the plan details. Payments, refunds, campaign ownership, confidentiality, and other commercial terms will be mutually agreed upon before starting the campaign. We aim for transparency in reporting and performance but do not guarantee specific revenue or sales numbers—ads performance depends on many external factors. For full legal details, contact us to receive a tailored agreement.</p>
+  </section>
+
+  <section id="privacy" class="policy-section" aria-labelledby="privacy-heading">
+    <h3 id="privacy-heading">Privacy Policy (Short)</h3>
+    <p>We collect minimal data required to run ad campaigns (e.g., business details, ad access tokens, creatives). We do not sell personal data. Data required for campaign execution is stored securely and shared only with necessary platforms. For GDPR/other compliance requests, contact us at the WhatsApp number or email provided.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 VR AD Agency &nbsp;|&nbsp;
+    <a href="#terms">Terms & Conditions</a> &nbsp;|&nbsp;
+    <a href="#privacy">Privacy Policy</a>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Init AOS & Swiper (kept same)
+    AOS.init({ duration: 1000, once: true });
+
+    new Swiper(".mySwiper", { loop:true, autoplay:{delay:1800}, speed:800 });
+    new Swiper(".mySwiper2", { loop:true, autoplay:{delay:3000}, speed:800 });
+
+    // Toggle service descriptions (unchanged behavior)
+    function toggleDescription(card) {
+      let desc = card.querySelector(".service-description");
+      if (!desc) return;
+      desc.style.display = desc.style.display === "block" ? "none" : "block";
+    }
+
+    // Toggle plan descriptions & reveal WhatsApp button (unchanged behavior)
+    function togglePlan(planBox) {
+      let desc = planBox.querySelector(".plan-description");
+      let btn = planBox.querySelector(".whatsapp-btn");
+      if (desc) desc.style.display = desc.style.display === "block" ? "none" : "block";
+      if (btn) btn.style.display = "inline-block";
+    }
+
+    // Counter: all start from 1 and animate slower (duration increased)
+    function animateValue(id, start, end, duration, suffix="+") {
+      const obj = document.getElementById(id);
+      if (!obj) return;
+      let range = end - start;
+      let current = start;
+      obj.textContent = current + suffix;
+      if (range <= 0) return;
+      // Step time: ensure not too fast
+      let stepTime = Math.max(20, Math.floor(duration / range));
+      let timer = setInterval(function() {
+        current += 1;
+        obj.textContent = current + suffix;
+        if (current >= end) clearInterval(timer);
+      }, stepTime);
+    }
+
+    // Ensure counters start together on load
+    window.addEventListener('load', function() {
+      animateValue("clients", 1, 500, 5000, "+");
+      animateValue("campaigns", 1, 5000, 8000, "+");
+      animateValue("servicesCount", 1, 100, 4500, "+");
+    });
+
+    // Popup notifications (slower: every 10 seconds)
+    const popup = document.getElementById("popup");
+    const messages = [
+      "Rahul Sharma took Starter Plan ₹799",
+      "Priya Verma took Growth Plan ₹1499",
+      "Aman Gupta took Premium Plan ₹2499",
+      "Sneha Kapoor took Starter Plan ₹799",
+      "Rohit Singh took Growth Plan ₹1499"
+    ];
+    let idx = 0;
+    function showPopup() {
+      if (!popup) return;
+      popup.textContent = messages[idx];
+      popup.style.display = "block";
+      // show for 4.5 seconds
+      setTimeout(() => { popup.style.display = "none"; }, 4500);
+      idx = (idx + 1) % messages.length;
+    }
+    // Start after short delay so page load not too busy
+    setTimeout(showPopup, 2000);
+    // repeat every 10 seconds per request
+    setInterval(showPopup, 10000);
+
+    // Accessibility: allow hiding popup via ESC if needed (non-interactive by default)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && popup) popup.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
